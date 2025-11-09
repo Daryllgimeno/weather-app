@@ -1,20 +1,27 @@
 class Location < ApplicationRecord
-    validates :name, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }
+     validates :name, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }
 
 
     has_many :weather_records, dependent: :destroy
 
     before_save :downcase_name
 
-    validates :name, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }
+  before_create :set_timezone
+  after_create :save_weather
 
-    private
 
-    def downcase_name
-        name.downcase!
-    end
 
-    def save_weather
+
+
+def current_weather
+  WeatherService.fetch(name)
+end
+
+
+
+
+
+   def save_weather
         res = current_weather
         temp = res.dig("main", "temp")
         condition = res.dig("weather", 0, "description")
@@ -25,11 +32,19 @@ class Location < ApplicationRecord
 
     end
 
+    private
+
+    def downcase_name
+        name.downcase!
+    end
+
+ 
 
 
 
 
-    def time_zone
+    def set_timezone
+
         res = WeatherService.fetch(name)
 
 
