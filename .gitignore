@@ -4,32 +4,93 @@
 # belong in git's global ignore instead:
 # `$XDG_CONFIG_HOME/git/ignore` or `~/.config/git/ignore`
 
-# Ignore bundler config.
+# Ignore bundler config
 /.bundle
 
-# Ignore all environment files.
+# Ignore all environment files
 /.env*
+/.env.local
+/.env.production
+/.env.test
 
-# Ignore all logfiles and tempfiles.
+
+# Ignore debug output files
+debug.log
+*.log
+*.swp
+*.swo
+/tmp/debug_*
+
+# Ignore log and temp files
 /log/*
 /tmp/*
 !/log/.keep
 !/tmp/.keep
 
-# Ignore pidfiles, but keep the directory.
+# Ignore pidfiles, but keep the directory
 /tmp/pids/*
 !/tmp/pids/
 !/tmp/pids/.keep
 
-# Ignore storage (uploaded files in development and any SQLite databases).
+# Ignore cache and session storage
+/tmp/cache/*
+/tmp/sockets/*
+/tmp/files/*
+/tmp/sessions/*
+!/tmp/cache/
+!/tmp/sockets/
+!/tmp/files/
+!/tmp/sessions/
+!/tmp/cache/.keep
+
+# Ignore uploaded files in development and SQLite databases
 /storage/*
 !/storage/.keep
-/tmp/storage/*
-!/tmp/storage/
-!/tmp/storage/.keep
 
+# Ignore public assets
 /public/assets
+/public/packs
+/public/system
+/public/uploads
+/public/mix-manifest.json
+/public/hot
+/vendor/bundle
 
-# Ignore key files for decrypting credentials and more.
-/config/*.key
+/config/master.key
+/config/credentials.yml.enc
+/config/database.yml
 
+# Ignore dependencies
+/node_modules/
+vendor/bundle/
+vendor/cache/
+
+# Ignore Yarn and npm package manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Ignore compiled output
+/tmp/spring
+/tmp/restart.txt
+/tmp/webpacker*
+/coverage/
+/.byebug_history
+/.vscode
+/.idea
+.tool-versions
+node_modules/*
+/app/assets/builds/*
+!/app/assets/builds/.keep
+
+/node_modules
+
+.keep
+
+# Vite Ruby
+/public/vite*
+node_modules
+# Vite uses dotenv and suggests to ignore local-only env files. See
+# https://vitejs.dev/guide/env-and-mode.html#env-files
+*.local
