@@ -1,0 +1,26 @@
+<h1>Locations</h1>
+
+<!-- Form to add a new location -->
+<%= form_with model: Location.new, url: locations_path, local: false do |f| %>
+  <%= f.label :name, "Add a Location:" %>
+  <%= f.text_field :name %>
+  <%= f.submit "Add" %>
+<% end %>
+
+<ul id="locations-list">
+  <% @locations.each do |loc| %>
+    <li id="location-<%= loc.id %>">
+      <strong><%= loc.name.capitalize %></strong>
+      <% if loc.weather_records.any? %>
+        - Temp: <%= loc.weather_records.last.temperature %>°C
+        - Condition: <%= loc.weather_records.last.condition.capitalize %>
+      <% else %>
+        - Weather not available
+      <% end %>
+
+      <!-- Delete button -->
+     <%= button_to "Delete", location_path(loc), method: :delete, data: { confirm: "Are you sure?" } %>
+
+    </li>
+  <% end %>
+</ul>
