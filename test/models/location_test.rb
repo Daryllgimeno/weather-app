@@ -8,7 +8,7 @@ class LocationTest < ActiveSupport::TestCase
   end
 
 
-  
+
   test "should be valid with a name" do
     assert @location.valid?
   end
@@ -65,7 +65,4 @@ end
       assert_equal "clear", record.condition
     end
   end
-
-
-
 end

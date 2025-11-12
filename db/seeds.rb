@@ -7,3 +7,11 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+preset_locations = [ "New York", "Paris", "London" ]
+
+
+preset_locations.each do |city_name|
+  Location.create!(name: city_name)
+  puts "  - Created #{city_name}"
+end

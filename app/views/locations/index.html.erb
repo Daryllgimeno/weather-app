@@ -6,7 +6,7 @@
   <%= turbo_frame_tag "new_location" do %>
     <%= form_with model: @location, url: locations_path, local: false, class: "d-flex justify-content-center mb-4" do |f| %>
       <%= f.text_field :name, class: "form-control w-25 me-2", placeholder: "Enter location" %>
-      <%= f.submit "Search city", class: "btn btn-primary" %>
+      <%= f.submit "Search city", class: "btn btn-warning" %>
     <% end %>
   <% end %>
 
@@ -46,12 +46,12 @@
                   <li><strong>Visibility:</strong> <%= latest.visibility %> m</li>
                   <li><strong>Cloudiness:</strong> <%= latest.cloudiness %>%</li>
                   <li><strong>Local Time:</strong>
-  <%= latest.created_at.in_time_zone(loc.timezone || Time.zone.name).strftime("%I:%M %p, %b %d") %>
+
 </li>
                 </ul>
 
         
-                <button type="button" class="btn btn-secondary btn-sm mb-2" data-bs-toggle="modal" data-bs-target="#forecastModal-<%= loc.id %>">
+                <button type="button" class="btn btn-primary btn-sm mb-2" data-bs-toggle="modal" data-bs-target="#forecastModal-<%= loc.id %>">
                   5-Day Forecast
                 </button>
 

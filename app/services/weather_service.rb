@@ -43,8 +43,6 @@ class WeatherService
     }
   end
 rescue
-  []   
+  []
 end
-
-
 end

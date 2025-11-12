@@ -1,5 +1,4 @@
 class LocationsController < ApplicationController
-
   def index
     @locations = Location.includes(:weather_records, :weather_forecasts).all
 
@@ -33,7 +32,7 @@ class LocationsController < ApplicationController
       flash[:danger] = @location.errors.full_messages.join(", ")
       redirect_to locations_path
     end
-  end
+    end
 end
 end
 
@@ -67,5 +66,4 @@ def update_forecast_for(location)
     )
   end
 end
-
 end
