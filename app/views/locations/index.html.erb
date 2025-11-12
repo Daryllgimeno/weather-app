@@ -1,13 +1,19 @@
 <h1>Locations</h1>
 
+
 <!-- Form to add a new location -->
-<%= form_with model: Location.new, url: locations_path, local: false do |f| %>
-  <%= f.label :name, "Add a Location:" %>
-  <%= f.text_field :name %>
-  <%= f.submit "Add" %>
+
+<%= turbo_frame_tag "new_location" do %>
+  <%= form_with model: @location, url: locations_path, local: false do |f| %>
+    <%= f.label :name, "Add a Location:" %>
+    <%= f.text_field :name %>
+    <%= f.submit "Add" %>
+  <% end %>
 <% end %>
 
-<ul id="locations-list">
+<turbo-frame id="locations_list">
+  <ul>
+
   <% @locations.each do |loc| %>
     <li id="location-<%= loc.id %>">
       <strong><%= loc.name.capitalize %></strong>
@@ -19,8 +25,9 @@
       <% end %>
 
       <!-- Delete button -->
-     <%= button_to "Delete", location_path(loc), method: :delete, data: { confirm: "Are you sure?" } %>
+     <%= button_to "Delete", location_path(loc), method: :delete,  form: { data: { turbo_confirm: "Are you sure?" } } %>
 
     </li>
   <% end %>
 </ul>
+</turbo-frame>
