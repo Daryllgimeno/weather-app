@@ -1,11 +1,12 @@
 require 'timezone'
 
 class Location < ApplicationRecord
-     validates :name, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }
+  
+    validates :name, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }
 
 
     has_many :weather_records, dependent: :destroy
-
+    has_many :weather_forecasts, dependent: :destroy
     before_save :downcase_name
 
   before_create :set_timezone
