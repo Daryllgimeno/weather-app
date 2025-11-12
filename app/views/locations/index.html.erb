@@ -13,21 +13,30 @@
 
 <turbo-frame id="locations_list">
   <ul>
+    <% @locations.each do |loc| %>
+      <li id="location-<%= loc.id %>">
+        <strong><%= loc.name.capitalize %></strong>
 
-  <% @locations.each do |loc| %>
-    <li id="location-<%= loc.id %>">
-      <strong><%= loc.name.capitalize %></strong>
-      <% if loc.weather_records.any? %>
-        - Temp: <%= loc.weather_records.last.temperature %>°C
-        - Condition: <%= loc.weather_records.last.condition.capitalize %>
-      <% else %>
-        - Weather not available
-      <% end %>
+        <% if loc.weather_records.any? %>
+          <% latest = loc.weather_records.last %>
+          <ul>
+            <li>Temp: <%= latest.temperature %>°C</li>
+            <li>Min Temp: <%= latest.temp_min %>°C</li>
+            <li>Max Temp: <%= latest.temp_max %>°C</li>
+            <li>Condition: <%= latest.condition.capitalize %></li>
+            <li>Humidity: <%= latest.humidity %>%</li>
+            <li>Pressure: <%= latest.pressure %> hPa</li>
+            <li>Wind: <%= latest.wind_speed %> m/s (<%= latest.wind_deg %>°)</li>
+            <li>Visibility: <%= latest.visibility %> m</li>
+            <li>Cloudiness: <%= latest.cloudiness %>%</li>
+          </ul>
+        <% else %>
+          <p>- Weather not available</p>
+        <% end %>
 
-      <!-- Delete button -->
-     <%= button_to "Delete", location_path(loc), method: :delete,  form: { data: { turbo_confirm: "Are you sure?" } } %>
-
-    </li>
-  <% end %>
-</ul>
+        <!-- Delete button -->
+        <%= button_to "Delete", location_path(loc), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
+      </li>
+    <% end %>
+  </ul>
 </turbo-frame>
