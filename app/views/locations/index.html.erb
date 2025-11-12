@@ -1,26 +1,42 @@
 <h1>Locations</h1>
 
+
 <!-- Form to add a new location -->
-<%= form_with model: Location.new, url: locations_path, local: false do |f| %>
-  <%= f.label :name, "Add a Location:" %>
-  <%= f.text_field :name %>
-  <%= f.submit "Add" %>
+
+<%= turbo_frame_tag "new_location" do %>
+  <%= form_with model: @location, url: locations_path, local: false do |f| %>
+    <%= f.label :name, "Add a Location:" %>
+    <%= f.text_field :name %>
+    <%= f.submit "Add" %>
+  <% end %>
 <% end %>
 
-<ul id="locations-list">
-  <% @locations.each do |loc| %>
-    <li id="location-<%= loc.id %>">
-      <strong><%= loc.name.capitalize %></strong>
-      <% if loc.weather_records.any? %>
-        - Temp: <%= loc.weather_records.last.temperature %>°C
-        - Condition: <%= loc.weather_records.last.condition.capitalize %>
-      <% else %>
-        - Weather not available
-      <% end %>
+<turbo-frame id="locations_list">
+  <ul>
+    <% @locations.each do |loc| %>
+      <li id="location-<%= loc.id %>">
+        <strong><%= loc.name.capitalize %></strong>
 
-      <!-- Delete button -->
-     <%= button_to "Delete", location_path(loc), method: :delete, data: { confirm: "Are you sure?" } %>
+        <% if loc.weather_records.any? %>
+          <% latest = loc.weather_records.last %>
+          <ul>
+            <li>Temp: <%= latest.temperature %>°C</li>
+            <li>Min Temp: <%= latest.temp_min %>°C</li>
+            <li>Max Temp: <%= latest.temp_max %>°C</li>
+            <li>Condition: <%= latest.condition.capitalize %></li>
+            <li>Humidity: <%= latest.humidity %>%</li>
+            <li>Pressure: <%= latest.pressure %> hPa</li>
+            <li>Wind: <%= latest.wind_speed %> m/s (<%= latest.wind_deg %>°)</li>
+            <li>Visibility: <%= latest.visibility %> m</li>
+            <li>Cloudiness: <%= latest.cloudiness %>%</li>
+          </ul>
+        <% else %>
+          <p>- Weather not available</p>
+        <% end %>
 
-    </li>
-  <% end %>
-</ul>
+        <!-- Delete button -->
+        <%= button_to "Delete", location_path(loc), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
+      </li>
+    <% end %>
+  </ul>
+</turbo-frame>

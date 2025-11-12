@@ -3,6 +3,7 @@ require "json"
 
 class WeatherService
   def self.fetch(location)
+    return nil if location.blank?
     conn = Faraday.new(url: ENV["basedURL"])
     response = conn.get("/data/2.5/weather", {
       q: location,
