@@ -17,22 +17,43 @@ class Location < ApplicationRecord
 
 def current_weather
   WeatherService.fetch(name)
+  
 end
 
 
 
+def save_weather
+  res = current_weather
+  return unless res
+
+  temp        = res.dig("main", "temp")
+  temp_min    = res.dig("main", "temp_min")
+  temp_max    = res.dig("main", "temp_max")
+  humidity    = res.dig("main", "humidity")
+  pressure    = res.dig("main", "pressure")
+  condition   = res.dig("weather", 0, "description")
+  wind_speed  = res.dig("wind", "speed")
+  wind_deg    = res.dig("wind", "deg")
+  visibility  = res["visibility"]
+  clouds      = res.dig("clouds", "all")
 
 
-   def save_weather
-        res = current_weather
-        temp = res.dig("main", "temp")
-        condition = res.dig("weather", 0, "description")
-        return unless temp && condition
+  return unless temp && condition
 
-        weather_records.create(temperature: temp, condition: condition)
+  weather_records.create(
+    temperature: temp,
+    condition: condition,
+    humidity: humidity,
+    pressure: pressure,
+    wind_speed: wind_speed,
+    wind_deg: wind_deg,
+    temp_min: temp_min,
+    temp_max: temp_max,
+    visibility: visibility,
+    cloudiness: clouds
+  )
+end
 
-
-    end
 
     private
 

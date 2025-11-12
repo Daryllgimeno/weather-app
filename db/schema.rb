@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_09_111430) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_12_103602) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,11 +22,19 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_09_111430) do
   end
 
   create_table "weather_records", force: :cascade do |t|
+    t.integer "cloudiness"
     t.string "condition"
     t.datetime "created_at", null: false
+    t.float "humidity"
     t.bigint "location_id", null: false
+    t.float "pressure"
+    t.float "temp_max"
+    t.float "temp_min"
     t.float "temperature"
     t.datetime "updated_at", null: false
+    t.integer "visibility"
+    t.integer "wind_deg"
+    t.float "wind_speed"
     t.index ["location_id"], name: "index_weather_records_on_location_id"
   end
 
