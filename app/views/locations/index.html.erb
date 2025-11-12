@@ -1,42 +1,102 @@
-<h1>Locations</h1>
+<h1 class="text-center my-4">Your Monitor</h1>
+
+<div class="container">
 
 
-<!-- Form to add a new location -->
-
-<%= turbo_frame_tag "new_location" do %>
-  <%= form_with model: @location, url: locations_path, local: false do |f| %>
-    <%= f.label :name, "Add a Location:" %>
-    <%= f.text_field :name %>
-    <%= f.submit "Add" %>
-  <% end %>
-<% end %>
-
-<turbo-frame id="locations_list">
-  <ul>
-    <% @locations.each do |loc| %>
-      <li id="location-<%= loc.id %>">
-        <strong><%= loc.name.capitalize %></strong>
-
-        <% if loc.weather_records.any? %>
-          <% latest = loc.weather_records.last %>
-          <ul>
-            <li>Temp: <%= latest.temperature %>°C</li>
-            <li>Min Temp: <%= latest.temp_min %>°C</li>
-            <li>Max Temp: <%= latest.temp_max %>°C</li>
-            <li>Condition: <%= latest.condition.capitalize %></li>
-            <li>Humidity: <%= latest.humidity %>%</li>
-            <li>Pressure: <%= latest.pressure %> hPa</li>
-            <li>Wind: <%= latest.wind_speed %> m/s (<%= latest.wind_deg %>°)</li>
-            <li>Visibility: <%= latest.visibility %> m</li>
-            <li>Cloudiness: <%= latest.cloudiness %>%</li>
-          </ul>
-        <% else %>
-          <p>- Weather not available</p>
-        <% end %>
-
-        <!-- Delete button -->
-        <%= button_to "Delete", location_path(loc), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
-      </li>
+  <%= turbo_frame_tag "new_location" do %>
+    <%= form_with model: @location, url: locations_path, local: false, class: "d-flex justify-content-center mb-4" do |f| %>
+      <%= f.text_field :name, class: "form-control w-25 me-2", placeholder: "Enter location" %>
+      <%= f.submit "Search city", class: "btn btn-warning" %>
     <% end %>
-  </ul>
-</turbo-frame>
+  <% end %>
+
+
+  <turbo-frame id="locations_list">
+    <div class="row g-4">
+      <% @locations.each do |loc| %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title"><%= loc.name.capitalize %></h5>
+
+              <% if loc.weather_records.any? %>
+                <% latest = loc.weather_records.last %>
+
+      
+                <div class="d-flex align-items-center mb-2">
+                  <% icon_url = case latest.condition.downcase
+                                when "clear" then "https://img.icons8.com/fluency/48/000000/sun.png"
+                                when "clouds" then "https://img.icons8.com/fluency/48/000000/cloud.png"
+                                when "rain" then "https://img.icons8.com/fluency/48/000000/rain.png"
+                                when "snow" then "https://img.icons8.com/fluency/48/000000/snow.png"
+                                else "https://img.icons8.com/fluency/48/000000/weather.png"
+                                end %>
+                  <img src="<%= icon_url %>" alt="<%= latest.condition %>" width="48" height="48" class="me-2">
+                  <span class="fw-bold"><%= latest.condition.capitalize %></span>
+                  
+                </div>
+
+                <ul class="list-unstyled mb-3">
+                  <li><strong>Temp:</strong> <%= latest.temperature %>°C</li>
+                  <li><strong>Min Temp:</strong> <%= latest.temp_min %>°C</li>
+                  <li><strong>Max Temp:</strong> <%= latest.temp_max %>°C</li>
+                  <li><strong>Humidity:</strong> <%= latest.humidity %>%</li>
+                  <li><strong>Pressure:</strong> <%= latest.pressure %> hPa</li>
+                  <li><strong>Wind:</strong> <%= latest.wind_speed %> m/s (<%= latest.wind_deg %>°)</li>
+                  <li><strong>Visibility:</strong> <%= latest.visibility %> m</li>
+                  <li><strong>Cloudiness:</strong> <%= latest.cloudiness %>%</li>
+                  <li><strong>Local Time:</strong>
+
+</li>
+                </ul>
+
+        
+                <button type="button" class="btn btn-primary btn-sm mb-2" data-bs-toggle="modal" data-bs-target="#forecastModal-<%= loc.id %>">
+                  5-Day Forecast
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="forecastModal-<%= loc.id %>" tabindex="-1" aria-labelledby="forecastModalLabel-<%= loc.id %>" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="forecastModalLabel-<%= loc.id %>"><%= loc.name.capitalize %> - 5-Day Forecast</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        <% loc.weather_forecasts.limit(5).each do |f| %>
+                          <div class="d-flex align-items-center border-bottom py-2">
+                            <% forecast_icon = case f.condition.downcase
+                                               when "clear" then "https://img.icons8.com/fluency/32/000000/sun.png"
+                                               when "clouds" then "https://img.icons8.com/fluency/32/000000/cloud.png"
+                                               when "rain" then "https://img.icons8.com/fluency/32/000000/rain.png"
+                                               when "snow" then "https://img.icons8.com/fluency/32/000000/snow.png"
+                                               else "https://img.icons8.com/fluency/32/000000/weather.png"
+                                               end %>
+                            <img src="<%= forecast_icon %>" alt="<%= f.condition %>" width="32" height="32" class="me-2">
+                            <span>
+                              <strong><%= f.date.strftime("%a, %b %d") %>:</strong>
+                              <%= f.temp_min %>°C - <%= f.temp_max %>°C, <%= f.condition.capitalize %>
+                            </span>
+                          </div>
+                        <% end %>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              <% else %>
+                <p class="text-muted">- Weather not available</p>
+              <% end %>
+
+              <%= button_to "Delete", location_path(loc), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } }, class: "btn btn-danger btn-sm mt-2" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </turbo-frame>
+</div>

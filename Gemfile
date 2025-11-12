@@ -29,7 +29,7 @@ gem "dotenv-rails", groups: [ :development, :test ]
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
-gem 'timezone', '~> 1.2'
+gem "timezone", "~> 1.2"
 
 
 # Reduces boot times through caching; required in config/boot.rb
@@ -66,6 +66,9 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
+  gem "mocha"
+
+  gem "webmock"
   gem "selenium-webdriver"
 end
 
