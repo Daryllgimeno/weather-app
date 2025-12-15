@@ -29,7 +29,7 @@ gem "dotenv-rails", groups: [ :development, :test ]
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
-gem "timezone", "~> 1.2"
+gem "timezone", "~> 1.3"
 
 
 # Reduces boot times through caching; required in config/boot.rb
